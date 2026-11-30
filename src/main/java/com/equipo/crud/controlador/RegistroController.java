@@ -2,6 +2,10 @@ package com.equipo.crud.controlador;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -30,6 +34,9 @@ import jakarta.validation.Valid;
 @RequestMapping("/registros")
 public class RegistroController {
 
+    /** Numero de registros que se muestran por pagina en el listado. */
+    private static final int TAMANO_PAGINA = 10;
+
     /** Servicio con la logica de negocio de los registros. */
     private final RegistroService servicio;
 
@@ -43,14 +50,25 @@ public class RegistroController {
     }
 
     /**
-     * Muestra la tabla con todos los registros.
+     * Muestra la tabla de registros por paginas. Si se envia un texto en "q",
+     * muestra solo los registros cuyo nombre lo contenga.
      *
+     * @param pagina numero de pagina (empieza en 0)
+     * @param busqueda texto a buscar en el nombre; puede estar vacio
      * @param modelo modelo de la vista
      * @return nombre de la vista "listar"
      */
     @GetMapping
-    public String listar(Model modelo) {
-        modelo.addAttribute("registros", servicio.listar());
+    public String listar(@RequestParam(value = "page", defaultValue = "0") int pagina,
+                         @RequestParam(value = "q", required = false, defaultValue = "") String busqueda,
+                         Model modelo) {
+        Pageable pageable = PageRequest.of(Math.max(pagina, 0), TAMANO_PAGINA, Sort.by("id"));
+        Page<Registro> resultado = busqueda.isBlank()
+                ? servicio.listar(pageable)
+                : servicio.buscarPorNombre(busqueda.trim(), pageable);
+        modelo.addAttribute("registros", resultado.getContent());
+        modelo.addAttribute("pagina", resultado);
+        modelo.addAttribute("q", busqueda);
         return "listar";
     }
 
