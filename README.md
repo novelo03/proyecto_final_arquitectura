@@ -1,0 +1,33 @@
+# proyecto_final_arquitectura
+
+Repositorio del proyecto final de Arquitectura de Software.
+
+## Descripción
+Aplicación CRUD desarrollada como proyecto final de la asignatura Arquitectura de Software.
+
+## Integrantes
+- Jarib Alberto Novelo Hernandez
+- Jorge Arroyo Herrera
+- Pablo Basulto Polanco
+
+## Tecnologías utilizadas
+- Java
+- Spring Boot
+- MySQL
+- Maven
+
+## Funcionalidades
+- Consultar registros.
+- Agregar nuevos registros.
+- Editar registros existentes.
+- Eliminar registros individualmente.
+- Seleccionar y eliminar varios registros.
+
+## Instalación y ejecución
+1. Clonar el repositorio.
+2. Configurar la conexión a la base de datos MySQL.
+3. Ejecutar el proyecto desde el entorno de desarrollo o mediante Maven.
+
+## Documentación
+La documentación técnica del proyecto se encuentra en la carpeta correspondiente e incluye diagramas UML, descripción de componentes, clases y secuencias.
+
