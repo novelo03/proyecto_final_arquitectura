@@ -32,8 +32,12 @@ Aplicación CRUD desarrollada como proyecto final de la asignatura Arquitectura 
 
 ## Instalación y ejecución
 1. Clonar el repositorio.
-2. Configurar la conexión a la base de datos MySQL.
-3. Ejecutar el proyecto desde el entorno de desarrollo o mediante Maven.
+2. Configurar la conexión a la base de datos MySQL. (Se recomienda usar Xampp para correr el codigo localmente)
+3. Ejecutar el proyecto desde el entorno de desarrollo o mediante Maven con los comandos en el siguiente orden
+     - .\mvnw.cmd clean package
+     - .\mvnw.cmd compile
+     - java -jar target\crud-0.0.1-SNAPSHOT.jar
+4. Abrir "http://localhost:8080/registros"
 
 ## Documentación
 La documentación técnica del proyecto se encuentra en la carpeta correspondiente e incluye diagramas UML, descripción de componentes, clases y secuencias.
