@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registros</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="contenedor">
+    <header class="encabezado">
+        <h1>Administrar registros</h1>
+        <a class="btn btn-primario" th:href="@{/registros/nuevo}">Crear registro</a>
+    </header>
+
+    <div th:if="${mensaje}" class="alerta alerta-ok" th:text="${mensaje}"></div>
+    <div th:if="${error}" class="alerta alerta-error" th:text="${error}"></div>
+
+    <form class="busqueda" method="get" th:action="@{/registros}">
+        <input type="text" name="q" th:value="${q}" placeholder="Buscar por nombre...">
+        <button type="submit" class="btn">Buscar</button>
+        <a class="btn" th:href="@{/registros}" th:if="${q != null and !q.isEmpty()}">Limpiar</a>
+    </form>
+
+    <form id="form-masivo" method="post" th:action="@{/registros/eliminar-seleccionados}">
+        <div class="barra-acciones">
+            <button type="submit" class="btn btn-peligro">Borrar seleccionados</button>
+        </div>
+
+        <table class="tabla">
+            <thead>
+            <tr>
+                <th><input type="checkbox" id="seleccionar-todos" title="Seleccionar todos"></th>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Cantidad</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${registros}">
+                <td><input type="checkbox" class="chk-fila" name="ids" th:value="${r.id}"></td>
+                <td th:text="${r.id}"></td>
+                <td th:text="${r.nombre}"></td>
+                <td th:text="${r.cantidad}"></td>
+                <td class="acciones">
+                    <a class="btn btn-sec" th:href="@{/registros/{id}/editar(id=${r.id})}">Editar</a>
+                    <!-- El botón pertenece a un formulario externo (atributo form) para no anidar formularios -->
+                    <button type="submit" class="btn btn-peligro btn-eliminar"
+                            th:attr="form='del-' + ${r.id}">Eliminar</button>
+                </td>
+            </tr>
+            <tr th:if="${registros == null or registros.isEmpty()}">
+                <td colspan="5" class="vacio">No hay registros para mostrar.</td>
+            </tr>
+            </tbody>
+        </table>
+    </form>
+
+    <!-- Formularios individuales de eliminación (fuera del formulario masivo) -->
+    <form th:each="r : ${registros}" class="form-eliminar" method="post"
+          th:id="'del-' + ${r.id}" th:action="@{/registros/{id}/eliminar(id=${r.id})}"></form>
+
+    <nav class="paginacion" th:if="${pagina != null}">
+        <a class="btn" th:if="${pagina.hasPrevious()}"
+           th:href="@{/registros(q=${q}, page=${pagina.number - 1})}">Anterior</a>
+        <span th:text="'Página ' + ${pagina.number + 1} + ' de ' + ${pagina.totalPages > 0 ? pagina.totalPages : 1}"></span>
+        <a class="btn" th:if="${pagina.hasNext()}"
+           th:href="@{/registros(q=${q}, page=${pagina.number + 1})}">Siguiente</a>
+    </nav>
+</div>
+<script th:src="@{/js/validaciones.js}"></script>
+</body>
+</html>
