@@ -7,6 +7,9 @@ Aplicación CRUD desarrollada como proyecto final de la asignatura Arquitectura 
 
 ## Integrantes
 - Jarib Alberto Novelo Hernandez
+<img width="240" height="320" alt="imagen" src="https://github.com/user-attachments/assets/5743dad3-9bb4-41dc-acec-dc50cda065a1" />
+
+
 - Jorge Arroyo Herrera
 <img width="240" height="320" alt="imagen" src="https://github.com/user-attachments/assets/6301ede0-1d10-4eb2-8650-8d205d2a88fe" />
 
