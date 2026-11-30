@@ -2,6 +2,9 @@ package com.equipo.crud.servicio;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import com.equipo.crud.modelo.Registro;
 
 /**
@@ -63,4 +66,21 @@ public interface RegistroService {
      * @return cantidad de registros eliminados realmente
      */
     int eliminarVarios(List<Long> ids);
+
+    /**
+     * Lista los registros por paginas.
+     *
+     * @param pageable pagina y tamano solicitados
+     * @return pagina de registros
+     */
+    Page<Registro> listar(Pageable pageable);
+
+    /**
+     * Busca registros por nombre y devuelve una pagina de resultados.
+     *
+     * @param texto    texto a buscar dentro del nombre
+     * @param pageable pagina y tamano solicitados
+     * @return pagina de registros encontrados
+     */
+    Page<Registro> buscarPorNombre(String texto, Pageable pageable);
 }

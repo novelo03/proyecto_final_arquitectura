@@ -1,5 +1,7 @@
 package com.equipo.crud.repositorio;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.equipo.crud.modelo.Registro;
@@ -20,4 +22,14 @@ import com.equipo.crud.modelo.Registro;
  * @author Alberto
  */
 public interface RegistroRepository extends JpaRepository<Registro, Long> {
+
+    /**
+     * Busca registros cuyo nombre contenga el texto dado, sin distinguir mayusculas.
+     * Devuelve una pagina de resultados.
+     *
+     * @param nombre   texto a buscar dentro del nombre
+     * @param pageable pagina y tamano solicitados
+     * @return pagina con los registros encontrados
+     */
+    Page<Registro> findByNombreContainingIgnoreCase(String nombre, Pageable pageable);
 }
